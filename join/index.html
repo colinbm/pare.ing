@@ -24,6 +24,13 @@
         <a class="button" id="open" href="#">Open in Pare</a>
         <a class="button secondary" href="/#download">Get Pare</a>
       </div>
+      <div class="copy" id="copy" hidden>
+        <p class="fine">Or paste this link into Pare:</p>
+        <div class="copy-row">
+          <input id="applink" type="text" readonly aria-label="Pare link">
+          <button type="button" id="copybtn">Copy</button>
+        </div>
+      </div>
       <p class="fine" id="note">Pare runs on macOS 14 or later.</p>
     </div>
   </main>
@@ -47,6 +54,17 @@
 
       var appLink = "pare://join?r=" + r + "&k=" + k;
       document.getElementById("open").href = appLink;
+      var field = document.getElementById("applink");
+      field.value = appLink;
+      field.addEventListener("focus", function () { field.select(); });
+      document.getElementById("copy").hidden = false;
+      document.getElementById("copybtn").addEventListener("click", function () {
+        var btn = this;
+        navigator.clipboard.writeText(appLink).then(function () {
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+        }, function () { field.focus(); });
+      });
       window.location.href = appLink;
     })();
   </script>
