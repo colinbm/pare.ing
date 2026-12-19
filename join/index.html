@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join a Pare call</title>
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:title" content="Join my Pare call">
+  <meta property="og:description" content="Video call and screen share, straight from Mac to Mac.">
+  <meta property="og:image" content="https://pare.ing/icon-512.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="join">
+    <div class="panel">
+      <img class="icon" src="/icon.svg" alt="" width="120" height="120">
+      <h1 id="title">Opening Pare…</h1>
+      <p id="message">If Pare doesn't open by itself, click the button below.</p>
+      <div class="actions" id="actions">
+        <a class="button" id="open" href="#">Open in Pare</a>
+        <a class="button secondary" href="/#download">Get Pare</a>
+      </div>
+      <p class="fine" id="note">Pare runs on macOS 14 or later.</p>
+    </div>
+  </main>
+  <script>
+    // Call links look like https://pare.ing/join#r=<roomId>&k=<roomKey>.
+    // The room key lives in the fragment, which browsers never send to the server.
+    (function () {
+      var raw = location.hash.slice(1) || location.search.slice(1);
+      var params = new URLSearchParams(raw);
+      var r = params.get("r") || "";
+      var k = params.get("k") || "";
+      var valid = /^[0-9A-Za-z]{10}$/.test(r) && /^[0-9A-Za-z]{20}$/.test(k);
+
+      if (!valid) {
+        document.getElementById("title").textContent = "That link doesn't look right";
+        document.getElementById("message").textContent =
+          "Ask the person who invited you to copy the whole link again from Pare.";
+        document.getElementById("open").remove();
+        return;
+      }
+
+      var appLink = "pare://join?r=" + r + "&k=" + k;
+      document.getElementById("open").href = appLink;
+      window.location.href = appLink;
+    })();
+  </script>
+</body>
+</html>

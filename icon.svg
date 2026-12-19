@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7ef"/><stop offset="1" stop-color="#e8dfcd"/></linearGradient>
+    
+    <linearGradient id="steelA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef2f6"/><stop offset="0.6" stop-color="#b9c3ce"/><stop offset="1" stop-color="#8a95a3"/>
+    </linearGradient>
+    <linearGradient id="bolsterA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f4f7"/><stop offset="1" stop-color="#77828f"/>
+    </linearGradient>
+    <linearGradient id="handleA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5a36"/><stop offset="0.55" stop-color="#5e3a1f"/><stop offset="1" stop-color="#3e2512"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="none" stroke="#000" stroke-opacity="0.06" stroke-width="3"/>
+  <g clip-path="url(#tile)">
+    <g transform="translate(512 518) rotate(-40) scale(1.14) translate(-19 0)" filter="url(#shadow)">
+    <!-- blade: straight edge below, spine dropping to the point -->
+    <path d="M 0 -50 L 228 -50 C 292 -48, 330 -12, 350 34 L 0 44 Z" fill="url(#steelA)"/>
+    <!-- bevel along the edge -->
+    <path d="M 0 22 L 300 20 C 322 24, 338 28, 350 34 L 0 44 Z" fill="#ffffff" fill-opacity="0.55"/>
+    <path d="M 6 -44 L 226 -44 C 270 -43, 300 -28, 322 -6" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="5" stroke-linecap="round"/>
+    <!-- bolster -->
+    <path d="M -26 -56 L 6 -54 L 6 50 L -26 52 Z" fill="url(#bolsterA)"/>
+    <!-- handle: slight belly, rounded butt -->
+    <path d="M -24 -50 C -110 -58, -210 -58, -268 -48 C -312 -40, -312 46, -268 54 C -210 62, -110 60, -24 50 Z" fill="url(#handleA)"/>
+    <g fill="none" stroke="#2a1608" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round">
+      <path d="M -40 -22 C -110 -30, -180 -14, -260 -24"/><path d="M -46 20 C -120 10, -170 34, -270 24"/>
+      <path d="M -120 -8 C -150 -16, -190 -4, -230 -10"/><path d="M -60 38 C -110 34, -150 44, -210 40"/></g>
+    <path d="M -40 -38 C -120 -45, -200 -45, -258 -37" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="-80" cy="2" r="11" fill="#d9b35c"/><circle cx="-150" cy="2" r="11" fill="#d9b35c"/><circle cx="-220" cy="2" r="11" fill="#d9b35c"/>
+    <circle cx="-83" cy="-1" r="4" fill="#fff" fill-opacity="0.6"/><circle cx="-153" cy="-1" r="4" fill="#fff" fill-opacity="0.6"/><circle cx="-223" cy="-1" r="4" fill="#fff" fill-opacity="0.6"/></g>
+  </g>
+</svg>

@@ -1,0 +1,249 @@
+:root {
+  --cream: #fbf7ef;
+  --sand: #e8dfcd;
+  --sand-deep: #d8ccb4;
+  --ink: #2a1d12;
+  --ink-soft: #5c4a3a;
+  --wood: #5e3a1f;
+  --wood-light: #8a5a36;
+  --brass: #c99b3f;
+  --steel: #8a95a3;
+  --card: #fffdf8;
+  --radius: 22px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cream: #1c1713;
+    --sand: #26201a;
+    --sand-deep: #3a3027;
+    --ink: #f4ede1;
+    --ink-soft: #bfb1a0;
+    --wood: #e0b07f;
+    --wood-light: #c99566;
+    --card: #241e18;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--cream) 0%, var(--sand) 100%) fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--wood); text-underline-offset: 3px; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+header.site {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 20px;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.brand img { width: 36px; height: 36px; }
+nav.site a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 16px;
+}
+nav.site a:hover { color: var(--ink); }
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 56px 0 40px;
+}
+.hero img.icon {
+  width: 168px;
+  height: 168px;
+  filter: drop-shadow(0 18px 30px rgba(62, 37, 18, 0.22));
+}
+.hero h1 {
+  font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(40px, 7vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 28px auto 18px;
+  max-width: 14ch;
+}
+.hero p.lede {
+  font-size: clamp(19px, 2.4vw, 22px);
+  color: var(--ink-soft);
+  max-width: 34em;
+  margin: 0 auto 32px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: var(--wood);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: 17px;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(62, 37, 18, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.button:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(62, 37, 18, 0.3); }
+.button svg { width: 20px; height: 20px; fill: currentColor; }
+.button.secondary {
+  background: transparent;
+  color: var(--wood);
+  box-shadow: inset 0 0 0 2px var(--wood);
+}
+.fine { font-size: 15px; color: var(--ink-soft); margin-top: 14px; }
+
+/* Sections */
+section { padding: 56px 0; }
+section h2 {
+  font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(30px, 4vw, 40px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+section p.intro { color: var(--ink-soft); max-width: 36em; margin: 0 0 36px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 26px 26px 24px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 10px 30px rgba(62, 37, 18, 0.07);
+}
+.card .glyph {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--sand);
+  color: var(--wood);
+  margin-bottom: 16px;
+}
+.card .glyph svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.01em; }
+.card p { margin: 0; color: var(--ink-soft); font-size: 16.5px; }
+
+kbd {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.9em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--sand);
+  border: 1px solid var(--sand-deep);
+}
+
+/* Steps */
+ol.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  counter-reset: step;
+}
+ol.steps li {
+  counter-increment: step;
+  padding: 0 4px;
+}
+ol.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--wood);
+  color: var(--cream);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+ol.steps h3 { margin: 0 0 4px; font-size: 19px; }
+ol.steps p { margin: 0; color: var(--ink-soft); font-size: 16.5px; }
+
+/* Privacy band */
+.band {
+  background: var(--card);
+  border-radius: calc(var(--radius) + 6px);
+  padding: 44px 40px;
+  box-shadow: 0 10px 30px rgba(62, 37, 18, 0.07);
+}
+.band ul { padding-left: 20px; margin: 0; color: var(--ink-soft); }
+.band li { margin: 8px 0; }
+.band li strong { color: var(--ink); }
+
+/* Download */
+.download { text-align: center; }
+.download p.intro { margin-left: auto; margin-right: auto; }
+
+footer.site {
+  padding: 40px 0 56px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid var(--sand-deep);
+  margin-top: 24px;
+}
+footer.site a { color: var(--ink-soft); }
+
+/* Join page */
+.join {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 40px 24px;
+}
+.join .panel { max-width: 30em; }
+.join img.icon { width: 120px; height: 120px; filter: drop-shadow(0 14px 24px rgba(62, 37, 18, 0.22)); }
+.join h1 {
+  font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  font-weight: 600;
+  font-size: 38px;
+  letter-spacing: -0.02em;
+  margin: 22px 0 10px;
+}
+.join p { color: var(--ink-soft); }
+.join .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 26px 0 8px; }
+
+@media (max-width: 640px) {
+  nav.site a:not(.keep) { display: none; }
+  .band { padding: 32px 24px; }
+  section { padding: 40px 0; }
+}
