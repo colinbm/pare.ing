@@ -10,7 +10,7 @@
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:title" content="Join my Pare call">
-  <meta property="og:description" content="Video call and screen share, straight from Mac to Mac.">
+  <meta property="og:description" content="Video call and screen share. Join in Pare for Mac, or in your browser.">
   <meta property="og:image" content="https://pare.ing/icon-512.png">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -22,7 +22,7 @@
       <p id="message">If Pare doesn't open by itself, click the button below.</p>
       <div class="actions" id="actions">
         <a class="button" id="open" href="#">Open in Pare</a>
-        <a class="button secondary" href="/#download">Get Pare</a>
+        <a class="button secondary" id="browser" href="/call/">Join in your browser</a>
       </div>
       <div class="copy" id="copy" hidden>
         <p class="fine">Or paste this link into Pare:</p>
@@ -31,7 +31,7 @@
           <button type="button" id="copybtn">Copy</button>
         </div>
       </div>
-      <p class="fine" id="note">Pare runs on macOS 15 or later.</p>
+      <p class="fine" id="note">Pare runs on macOS 15 or later. <a href="/#download">Get Pare</a></p>
     </div>
   </main>
   <script>
@@ -49,11 +49,26 @@
         document.getElementById("message").textContent =
           "Ask the person who invited you to copy the whole link again from Pare.";
         document.getElementById("open").remove();
+        document.getElementById("browser").remove();
         return;
       }
 
       var appLink = "pare://join?r=" + r + "&k=" + k;
-      document.getElementById("open").href = appLink;
+      var open = document.getElementById("open");
+      var browser = document.getElementById("browser");
+      open.href = appLink;
+      browser.href = "/call/#r=" + r + "&k=" + k;
+
+      // Only Macs have the app (iPads say they're Macs, but have touch).
+      // Anywhere else a pare:// link is an error, so don't try one.
+      if (!/Macintosh/.test(navigator.userAgent) || navigator.maxTouchPoints > 1) {
+        document.getElementById("title").textContent = "Join the call";
+        document.getElementById("message").textContent =
+          "You can talk, chat and see a shared screen right in your browser. There's nothing to install.";
+        open.remove();
+        browser.classList.remove("secondary");
+        return;
+      }
       var field = document.getElementById("applink");
       field.value = appLink;
       field.addEventListener("focus", function () { field.select(); });
