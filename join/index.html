@@ -10,7 +10,7 @@
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:title" content="Join my Pare call">
-  <meta property="og:description" content="Video call and screen share. Join in Pare for Mac, or in your browser.">
+  <meta property="og:description" content="Video call and screen share. Join in Pare for Mac or Linux, or in your browser.">
   <meta property="og:image" content="https://pare.ing/icon-512.png">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -31,7 +31,7 @@
           <button type="button" id="copybtn">Copy</button>
         </div>
       </div>
-      <p class="fine" id="note">Pare runs on macOS 15 or later. <a href="/#download">Get Pare</a></p>
+      <p class="fine" id="note">Pare runs on macOS 15 or later, and on Ubuntu 24.04, Debian 13 or newer. <a href="/#download">Get Pare</a></p>
     </div>
   </main>
   <script>
@@ -59,9 +59,11 @@
       open.href = appLink;
       browser.href = "/call/#r=" + r + "&k=" + k;
 
-      // Only Macs have the app (iPads say they're Macs, but have touch).
-      // Anywhere else a pare:// link is an error, so don't try one.
-      if (!/Macintosh/.test(navigator.userAgent) || navigator.maxTouchPoints > 1) {
+      // Macs and Linux computers have the app (iPads say they're Macs, but
+      // have touch). Anywhere else a pare:// link is an error, so don't try one.
+      var mac = /Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1);
+      var linux = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
+      if (!mac && !linux) {
         document.getElementById("title").textContent = "Join the call";
         document.getElementById("message").textContent =
           "You can talk, chat and see a shared screen right in your browser. There's nothing to install.";
@@ -80,6 +82,14 @@
           setTimeout(function () { btn.textContent = "Copy"; }, 1600);
         }, function () { field.focus(); });
       });
+      if (linux) {
+        // Without the app, some browsers leave this page for an error, so
+        // only open it when asked to.
+        document.getElementById("title").textContent = "Join the call";
+        document.getElementById("message").textContent =
+          "Join in Pare if you have it, or right here in your browser.";
+        return;
+      }
       window.location.href = appLink;
     })();
   </script>

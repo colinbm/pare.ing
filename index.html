@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pare: video calls and screen sharing, straight from Mac to Mac</title>
-  <meta name="description" content="Pare is a Mac app for video calls and screen sharing that connects directly between Macs. Share a screen, hand over control, draw on it, and rewind what you missed. No accounts, no servers in the middle.">
+  <title>Pare: video calls and screen sharing for Mac and Linux</title>
+  <meta name="description" content="Pare is an app for Mac and Linux for video calls and screen sharing that connects computers directly. Share a screen, hand over control, and draw on it. No accounts, no servers in the middle.">
   <link rel="canonical" href="https://pare.ing/">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.png" type="image/png">
@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#fbf7ef" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1c1713" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Pare">
-  <meta property="og:description" content="Video calls and screen sharing, straight from Mac to Mac.">
+  <meta property="og:description" content="Video calls and screen sharing, straight from one computer to another. For Mac and Linux.">
   <meta property="og:image" content="https://pare.ing/icon-512.png">
   <meta property="og:url" content="https://pare.ing/">
   <meta property="og:type" content="website">
@@ -34,16 +34,17 @@
     <main>
       <section class="hero">
         <img class="icon" src="/icon.svg" alt="The Pare app icon: a paring knife" width="168" height="168">
-        <h1>Pair up, straight from Mac to Mac.</h1>
-        <p class="lede">Pare is a small, fast app for video calls and screen sharing. Send a link, share your screen, hand over the mouse, and sketch on what you're looking at, all over a direct connection between your Macs.</p>
+        <h1>Pair up, computer to computer.</h1>
+        <p class="lede">Pare is a small, fast app for video calls and screen sharing. Send a link, share your screen, hand over the mouse, and sketch on what you're looking at, all over a direct connection between your computers.</p>
         <div class="actions">
         <a class="button" href="#download">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.25 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.74.9-2.75-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.22z"/></svg>
           Get Pare for Mac
         </a>
+        <a class="button" href="#linux">Get Pare for Linux</a>
         <a class="button secondary" href="/call/">Call in your browser</a>
         </div>
-        <p class="fine">Version 0.1.11 preview. For macOS 15 Sequoia or later. Apple silicon and Intel.</p>
+        <p class="fine">Version 0.1.12 preview. For macOS 15 Sequoia or later, and Ubuntu 24.04, Debian 13 or newer.</p>
       </section>
 
       <section id="features">
@@ -57,7 +58,7 @@
           <div class="card">
             <div class="glyph"><svg viewBox="0 0 24 24"><path d="M5 3l6 16 2.2-6.8L20 10z"/></svg></div>
             <h3>Remote control</h3>
-            <p>Let someone click and type on the screen you're sharing. Start typing yourself and their control pauses; press <kbd>⌃⌥⎋</kbd> to take control back at once.</p>
+            <p>Let someone click and type on the screen you're sharing. Start typing yourself and their control pauses; press <kbd>⌃⌥⎋</kbd> on a Mac to take control back at once. On Linux, being controlled needs an X11 session; Wayland doesn't allow it.</p>
           </div>
           <div class="card">
             <div class="glyph"><svg viewBox="0 0 24 24"><path d="M4 20c3-1 4-4 7-4s3 3 6 2 3-5 3-5"/><path d="M14.5 4.5l5 5L11 18H6v-5z"/></svg></div>
@@ -67,7 +68,7 @@
           <div class="card">
             <div class="glyph"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></div>
             <h3>Rewind</h3>
-            <p>Looked away for a second? Scrub back through the shared screen to see what you missed, then jump back to live.</p>
+            <p>Looked away for a second? Scrub back through the shared screen to see what you missed, then jump back to live. On a Mac only, for now.</p>
           </div>
           <div class="card">
             <div class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></div>
@@ -96,7 +97,7 @@
           </li>
           <li>
             <h3>Get to work</h3>
-            <p>They open the link, Pare connects your Macs directly, and you're sharing in seconds. No Mac? They can join in a browser to talk and watch.</p>
+            <p>They open the link, Pare connects your computers directly, and you're sharing in seconds. No app? They can join in a browser to talk and watch.</p>
           </li>
         </ol>
       </section>
@@ -104,20 +105,37 @@
       <section id="privacy">
         <div class="band">
           <h2>Your call stays between you</h2>
-          <p class="intro">Pare has no accounts and no call servers of its own. Your screen, voice and video travel directly between the Macs on the call.</p>
+          <p class="intro">Pare has no accounts and no call servers of its own. Your screen, voice and video travel directly between the computers on the call.</p>
           <ul>
-            <li><strong>Direct connections.</strong> Macs find each other, then talk peer to peer over encrypted WebRTC.</li>
-            <li><strong>The link is the key.</strong> Each link holds a secret only the people you send it to have; even the relays that introduce your Macs can't read what they pass along.</li>
-            <li><strong>No accounts, nothing to sign in to.</strong> Your identity is a key that lives in your Mac's keychain.</li>
+            <li><strong>Direct connections.</strong> Computers find each other, then talk peer to peer over encrypted WebRTC.</li>
+            <li><strong>The link is the key.</strong> Each link holds a secret only the people you send it to have; even the relays that introduce your computers can't read what they pass along.</li>
+            <li><strong>No accounts, nothing to sign in to.</strong> Pare makes you a new key when you call, and it never leaves your computer.</li>
           </ul>
         </div>
       </section>
 
       <section id="download" class="download">
         <h2>Get Pare</h2>
-        <a class="button" href="https://github.com/colinbm/pare.ing/releases/latest/download/Pare.zip">Download Pare 0.1.11</a>
-        <p class="fine"><strong>This is a preview.</strong> Pare 0.1.11 works until 31 January 2027; a newer version will be here before then.</p>
-        <p class="fine">Screen sharing and remote control ask for permission the first time, under System Settings › Privacy &amp; Security.</p>
+        <p class="fine"><strong>This is a preview.</strong> Pare 0.1.12 works until 31 January 2027; a newer version will be here before then.</p>
+        <div class="grid downloads">
+          <div class="card" id="mac">
+            <h3>Mac</h3>
+            <p>macOS 15 Sequoia or later, on Apple silicon or Intel.</p>
+            <div class="actions">
+              <a class="button" href="https://github.com/colinbm/pare.ing/releases/latest/download/Pare.zip">Download for Mac</a>
+            </div>
+            <p class="fine">Screen sharing and remote control ask for permission the first time, under System Settings › Privacy &amp; Security.</p>
+          </div>
+          <div class="card" id="linux">
+            <h3>Linux</h3>
+            <p>Ubuntu 24.04, Debian 13 or newer, as a .deb package.</p>
+            <div class="actions">
+              <a class="button" href="https://github.com/colinbm/pare.ing/releases/latest/download/pare_amd64.deb">Intel or AMD (x86-64)</a>
+              <a class="button secondary" href="https://github.com/colinbm/pare.ing/releases/latest/download/pare_arm64.deb">ARM (arm64)</a>
+            </div>
+            <p class="fine">Install it from the folder you downloaded it to:<br><code>sudo apt install ./pare_amd64.deb</code><br>or <code>./pare_arm64.deb</code> on ARM. This is the first Linux version, so expect some rough edges.</p>
+          </div>
+        </div>
       </section>
     </main>
 
