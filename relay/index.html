@@ -62,25 +62,18 @@
 <pre tabindex="0"><code>sudo ufw allow 3478/udp
 sudo ufw allow 49160:49359/udp</code></pre>
 
-        <h3>2. Get the image</h3>
-        <p>On an Intel or AMD server:</p>
-<pre tabindex="0"><code>curl -fL https://github.com/colinbm/pare.ing/releases/latest/download/pare-relay-docker_amd64.tar.gz \
-  | docker load</code></pre>
-        <p>On an ARM server:</p>
-<pre tabindex="0"><code>curl -fL https://github.com/colinbm/pare.ing/releases/latest/download/pare-relay-docker_arm64.tar.gz \
-  | docker load</code></pre>
-
-        <h3>3. Start it</h3>
-        <p>Change <code>My relay</code> to the name people should see:</p>
+        <h3>2. Start it</h3>
+        <p>Change <code>My relay</code> to the name people should see. The same command works on Intel, AMD and ARM servers:</p>
 <pre tabindex="0"><code>docker run -d --name pare-relay --restart unless-stopped \
   --network host -v pare-relay:/data \
-  -e PARE_RELAY_NAME="My relay" pare-relay</code></pre>
+  -e PARE_RELAY_NAME="My relay" \
+  ghcr.io/colinbm/pare-relay</code></pre>
 
-        <h3>4. Copy its link</h3>
+        <h3>3. Copy its link</h3>
 <pre tabindex="0"><code>docker logs pare-relay</code></pre>
         <p>The link starts with <code>pare-relay://</code>. Keep it to yourself: whoever has it can use your relay. The people you call don't need it, as Pare gives them passes that end within a day.</p>
 
-        <h3>5. Add it to Pare</h3>
+        <h3>4. Add it to Pare</h3>
         <ul>
           <li><strong>Mac:</strong> choose <strong>Call › Relay Server…</strong> and paste the link.</li>
           <li><strong>Linux:</strong> choose <strong>Relay server…</strong> in the menu and paste the link.</li>
@@ -99,8 +92,9 @@ PARE_RELAY_NAME="My relay" ./pare-relay</code></pre>
 
       <section id="update">
         <h2>Update it, or change its link</h2>
-        <p>To update, get the new image as in step 2, remove the old container, and start it again as in step 3. The link stays the same.</p>
-<pre tabindex="0"><code>docker rm -f pare-relay</code></pre>
+        <p>To update, get the new version, remove the old container, and start it again as in step 2. The link stays the same.</p>
+<pre tabindex="0"><code>docker pull ghcr.io/colinbm/pare-relay
+docker rm -f pare-relay</code></pre>
         <p>To stop an old link working, delete the relay's data too, then start it again. It gets a new link.</p>
 <pre tabindex="0"><code>docker rm -f pare-relay
 docker volume rm pare-relay</code></pre>
