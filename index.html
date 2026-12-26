@@ -27,6 +27,7 @@
         <a href="#features">Features</a>
         <a href="#how">How it works</a>
         <a href="#privacy">Privacy</a>
+        <a href="/relay/">Relay</a>
         <a class="keep" href="#download">Download</a>
       </nav>
     </header>
@@ -44,7 +45,7 @@
         <a class="button" href="#linux">Get Pare for Linux</a>
         <a class="button secondary" href="/call/">Call in your browser</a>
         </div>
-        <p class="fine">Version 0.1.12 preview. For macOS 15 Sequoia or later, and Ubuntu 24.04, Debian 13 or newer.</p>
+        <p class="fine">Version 0.1.13 preview. For macOS 15 Sequoia or later, and Ubuntu 24.04, Debian 13 or newer.</p>
       </section>
 
       <section id="features">
@@ -68,7 +69,7 @@
           <div class="card">
             <div class="glyph"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></div>
             <h3>Rewind</h3>
-            <p>Looked away for a second? Scrub back through the shared screen to see what you missed, then jump back to live. On a Mac only, for now.</p>
+            <p>Looked away for a second? Scrub back through the shared screen to see what you missed, then jump back to live.</p>
           </div>
           <div class="card">
             <div class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></div>
@@ -105,18 +106,25 @@
       <section id="privacy">
         <div class="band">
           <h2>Your call stays between you</h2>
-          <p class="intro">Pare has no accounts and no call servers of its own. Your screen, voice and video travel directly between the computers on the call.</p>
+          <p class="intro">Pare has no accounts and no call servers of its own. Your screen, voice and video travel directly between the computers on the call, unless one of you adds a relay or the call is large.</p>
           <ul>
             <li><strong>Direct connections.</strong> Computers find each other, then talk peer to peer over encrypted WebRTC.</li>
             <li><strong>The link is the key.</strong> Each link holds a secret only the people you send it to have; even the relays that introduce your computers can't read what they pass along.</li>
+            <li><strong>Passed on, never opened.</strong> In a call of five or more, the best connected computer passes everyone's sound and video on, so nobody has to send theirs to each person. It stays encrypted for the people it's meant for, and the same goes for a <a href="/relay/">relay of your own</a>.</li>
             <li><strong>No accounts, nothing to sign in to.</strong> Pare makes you a new key when you call, and it never leaves your computer.</li>
           </ul>
         </div>
       </section>
 
+      <section id="relay">
+        <h2>Can't connect, or a big call?</h2>
+        <p class="intro">Some networks don't let two computers reach each other. Run a relay on any small server, add its link to one person's Pare, and everyone in the call can use it. It also takes the load off your upload in calls of three or more.</p>
+        <a class="button secondary" href="/relay/">Set up a relay</a>
+      </section>
+
       <section id="download" class="download">
         <h2>Get Pare</h2>
-        <p class="fine"><strong>This is a preview.</strong> Pare 0.1.12 works until 31 January 2027; a newer version will be here before then.</p>
+        <p class="fine"><strong>This is a preview.</strong> Pare 0.1.13 works until 31 January 2027; a newer version will be here before then.</p>
         <div class="grid downloads">
           <div class="card" id="mac">
             <h3>Mac</h3>
@@ -133,7 +141,7 @@
               <a class="button" href="https://github.com/colinbm/pare.ing/releases/latest/download/pare_amd64.deb">Intel or AMD (x86-64)</a>
               <a class="button secondary" href="https://github.com/colinbm/pare.ing/releases/latest/download/pare_arm64.deb">ARM (arm64)</a>
             </div>
-            <p class="fine">Install it from the folder you downloaded it to:<br><code>sudo apt install ./pare_amd64.deb</code><br>or <code>./pare_arm64.deb</code> on ARM. This is the first Linux version, so expect some rough edges.</p>
+            <p class="fine">Install it from the folder you downloaded it to:<br><code>sudo apt install ./pare_amd64.deb</code><br>or <code>./pare_arm64.deb</code> on ARM. Linux is new for Pare, so expect some rough edges.</p>
           </div>
         </div>
       </section>
@@ -141,6 +149,7 @@
 
     <footer class="site">
       <span>© 2026 Pare</span>
+      <a href="/relay/">Run a relay</a>
     </footer>
   </div>
 </body>

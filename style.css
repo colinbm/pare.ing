@@ -277,3 +277,36 @@ footer.site a { color: var(--ink-soft); }
   color: var(--ink);
   cursor: pointer;
 }
+
+/* Instructions */
+.guide { max-width: 44em; }
+.guide h1 {
+  font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(38px, 6vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 40px 0 16px;
+}
+.guide .lede { font-size: 20px; color: var(--ink-soft); margin: 0 0 8px; }
+.guide section { padding: 32px 0 0; }
+.guide section:last-child { padding-bottom: 56px; }
+.guide h2 { font-size: 30px; }
+.guide h3 { margin: 28px 0 4px; font-size: 19px; }
+.guide p, .guide li { overflow-wrap: break-word; }
+.guide li { margin: 6px 0; }
+.guide code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.88em; }
+.guide pre {
+  margin: 12px 0 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--sand-deep);
+  overflow-x: auto;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.guide .scroll { overflow-x: auto; }
+.guide table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.guide th, .guide td { text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--sand-deep); }
+.guide td:first-child { white-space: nowrap; }

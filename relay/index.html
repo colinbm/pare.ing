@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run a relay · Pare</title>
+  <meta name="description" content="How to run pare-relay, a small server for Pare calls: it connects people whose networks block direct connections, and passes on sound and video in larger calls.">
+  <link rel="canonical" href="https://pare.ing/relay/">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#fbf7ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1713" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Run a relay for Pare">
+  <meta property="og:description" content="A small server for calls that can't connect directly, and for larger ones.">
+  <meta property="og:image" content="https://pare.ing/icon-512.png">
+  <meta property="og:url" content="https://pare.ing/relay/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="/"><img src="/icon.svg" alt="" width="36" height="36">Pare</a>
+      <nav class="site">
+        <a href="/#features">Features</a>
+        <a href="/#how">How it works</a>
+        <a href="/#privacy">Privacy</a>
+        <a href="/relay/" aria-current="page">Relay</a>
+        <a class="keep" href="/#download">Download</a>
+      </nav>
+    </header>
+
+    <main class="guide">
+      <h1>Run a relay</h1>
+      <p class="lede">Pare connects computers directly, and most calls need nothing else. <code>pare-relay</code> is a small server for the ones that do.</p>
+
+      <section id="what">
+        <h2>What it does</h2>
+        <ul>
+          <li><strong>Connects people who can't reach each other.</strong> Some pairs of networks don't allow a direct connection. The relay carries it instead. Where there is a direct route, that's used.</li>
+          <li><strong>Passes on sound and video</strong> in calls of three or more. Everyone sends theirs once, to the relay, instead of to each other person, and each gets the picture sizes their own connection can take.</li>
+        </ul>
+        <p>One person in the call adds the relay to their Pare. The others don't have to do anything, including people in a browser, but they need Pare 0.1.13 or later to use it. Anyone who can't use it still gets everything directly.</p>
+        <p>Without a relay, a call of five or more picks the best connected person's computer to pass sound and video on. A relay on a server usually does it better, as it has more upload.</p>
+      </section>
+
+      <section id="need">
+        <h2>What you need</h2>
+        <ul>
+          <li>A Linux server with a public IPv4 address. The smallest one you can rent will do: it needs hardly any processor or memory.</li>
+          <li>These UDP ports open to the internet: <strong>3478</strong> and <strong>49160–49359</strong>.</li>
+          <li>Enough upload. With cameras on and one screen shared, a call of eight takes up to about 40 Mbit/s. With less, people get smaller pictures.</li>
+        </ul>
+      </section>
+
+      <section id="docker">
+        <h2>Set it up with Docker</h2>
+
+        <h3>1. Open the ports</h3>
+        <p>If your provider has a firewall in its control panel, allow both there. If the server runs <code>ufw</code>:</p>
+<pre tabindex="0"><code>sudo ufw allow 3478/udp
+sudo ufw allow 49160:49359/udp</code></pre>
+
+        <h3>2. Get the image</h3>
+        <p>On an Intel or AMD server:</p>
+<pre tabindex="0"><code>curl -fL https://github.com/colinbm/pare.ing/releases/latest/download/pare-relay-docker_amd64.tar.gz \
+  | docker load</code></pre>
+        <p>On an ARM server:</p>
+<pre tabindex="0"><code>curl -fL https://github.com/colinbm/pare.ing/releases/latest/download/pare-relay-docker_arm64.tar.gz \
+  | docker load</code></pre>
+
+        <h3>3. Start it</h3>
+        <p>Change <code>My relay</code> to the name people should see:</p>
+<pre tabindex="0"><code>docker run -d --name pare-relay --restart unless-stopped \
+  --network host -v pare-relay:/data \
+  -e PARE_RELAY_NAME="My relay" pare-relay</code></pre>
+
+        <h3>4. Copy its link</h3>
+<pre tabindex="0"><code>docker logs pare-relay</code></pre>
+        <p>The link starts with <code>pare-relay://</code>. Keep it to yourself: whoever has it can use your relay. The people you call don't need it, as Pare gives them passes that end within a day.</p>
+
+        <h3>5. Add it to Pare</h3>
+        <ul>
+          <li><strong>Mac:</strong> choose <strong>Call › Relay Server…</strong> and paste the link.</li>
+          <li><strong>Linux:</strong> choose <strong>Relay server…</strong> in the menu and paste the link.</li>
+        </ul>
+        <p>That's it. Pare uses the relay in every call you're in, when it helps.</p>
+      </section>
+
+      <section id="binary">
+        <h2>Without Docker</h2>
+        <p>The program also comes on its own, for Debian 12, Ubuntu 24.04 or newer. On ARM, use <code>arm64</code> instead of <code>amd64</code>.</p>
+<pre tabindex="0"><code>curl -fL https://github.com/colinbm/pare.ing/releases/latest/download/pare-relay_amd64.tar.gz \
+  | tar xz
+PARE_RELAY_NAME="My relay" ./pare-relay</code></pre>
+        <p>It prints its link when it starts, and keeps its identity in <code>pare-relay-data</code> in the folder you start it from. It runs until you stop it, so use something like systemd to keep it going.</p>
+      </section>
+
+      <section id="update">
+        <h2>Update it, or change its link</h2>
+        <p>To update, get the new image as in step 2, remove the old container, and start it again as in step 3. The link stays the same.</p>
+<pre tabindex="0"><code>docker rm -f pare-relay</code></pre>
+        <p>To stop an old link working, delete the relay's data too, then start it again. It gets a new link.</p>
+<pre tabindex="0"><code>docker rm -f pare-relay
+docker volume rm pare-relay</code></pre>
+      </section>
+
+      <section id="home">
+        <h2>At home</h2>
+        <p>You can run it on a computer at home, if your router forwards the same UDP ports to it. This doesn't work if your provider shares one public address between customers (CGNAT).</p>
+        <p>Docker Desktop on a Mac or Windows handles <code>--network host</code> differently. There, replace it with <code>-p 3478:3478/udp -p 49160-49359:49160-49359/udp</code>.</p>
+      </section>
+
+      <section id="privacy">
+        <h2>What it can see</h2>
+        <p>A relay can't see or hear calls: what it carries is encrypted, with keys it doesn't have. It does see the callers' internet addresses, how much they send, and, when it passes on sound and video, which of them are in a call together. It doesn't learn names or the call's link.</p>
+      </section>
+
+      <section id="settings">
+        <h2>Settings</h2>
+        <p>Set these with <code>-e NAME=value</code> in <code>docker run</code>, or as environment variables. All are optional.</p>
+        <div class="scroll" tabindex="0">
+        <table>
+          <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>PARE_RELAY_NAME</code></td><td>What people see the relay as.</td></tr>
+            <tr><td><code>PARE_RELAY_PORT</code></td><td>The UDP port Pare connects to. Usually <code>3478</code>.</td></tr>
+            <tr><td><code>PARE_RELAY_PORTS</code></td><td>UDP ports for the connections it carries. Usually <code>49160-49359</code>.</td></tr>
+            <tr><td><code>PARE_RELAY_FORWARD</code></td><td><code>0</code> to only connect people, and not pass on sound and video in larger calls.</td></tr>
+            <tr><td><code>PARE_RELAY_PUBLIC_IP</code></td><td>The address people reach it at, if it doesn't find the right one itself.</td></tr>
+            <tr><td><code>PARE_RELAY_ALLOW_PRIVATE</code></td><td><code>1</code> for a relay on the callers' own network. Otherwise it refuses to carry anything to private addresses.</td></tr>
+            <tr><td><code>PARE_RELAY_DATA</code></td><td>The folder for its identity. <code>/data</code> in the image.</td></tr>
+            <tr><td><code>PARE_RELAY_NOSTR</code></td><td>The Nostr servers it's found through, separated by commas. At least one must be one that Pare uses.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Good to know</h2>
+        <ul>
+          <li>It works over UDP and IPv4 only, so it doesn't help on a network that blocks UDP altogether.</li>
+          <li>Up to 33 people in a call can have their sound and video passed on. Beyond that, the rest send directly.</li>
+          <li>Chat and remote control never go through the part that passes on sound and video. If two people have no direct route, the relay carries those too, still encrypted.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site">
+      <span>© 2026 Pare</span>
+      <a href="/">Home</a>
+    </footer>
+  </div>
+</body>
+</html>
